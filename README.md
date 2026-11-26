@@ -69,10 +69,15 @@ telegram-test-bot/
 │       ├── start.py           # команда /start
 │       ├── services.py        # услуги → даты → время, кнопки «Назад»
 │       └── booking.py         # подтверждение, /my_bookings, отмена
+├── tests/                     # автотесты логики бронирования (pytest)
+│   ├── conftest.py            # временная база вместо рабочей
+│   └── test_bookings.py       # запись, занятый слот, отмена, освобождение слота
 ├── data/                      # файл базы bot.sqlite3 (создаётся автоматически)
 ├── .env.example               # образец файла с настройками
 ├── .gitignore
-└── requirements.txt
+├── pytest.ini                 # настройки pytest
+├── requirements.txt           # зависимости бота
+└── requirements-dev.txt       # зависимости для разработки (добавляет pytest)
 ```
 
 ### Схема базы
@@ -260,6 +265,51 @@ python -c "import sqlite3; print(sqlite3.connect('data/bot.sqlite3').execute('se
 
 ---
 
+## Автотесты
+
+Логика бронирования покрыта автотестами на pytest. Тесты работают на
+**отдельной временной базе** (файл в системном каталоге temp) — рабочая
+`data/bot.sqlite3` не подключается и не изменяется; после сессии pytest
+дополнительно проверяет, что размер и время изменения рабочей базы не
+изменились.
+
+### Установка
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+```
+
+`requirements-dev.txt` подключает `requirements.txt` и добавляет pytest.
+
+### Запуск
+
+```powershell
+python -m pytest
+```
+
+Подробный вывод с названиями тестов:
+
+```powershell
+python -m pytest -v
+```
+
+### Что проверяется (`tests/test_bookings.py`)
+
+| Тест | Что проверяет |
+|---|---|
+| `test_booking_is_saved_to_database` | запись сохраняется: Telegram ID, услуга, дата, время, время создания |
+| `test_occupied_slot_is_rejected` | второй пользователь не может занять занятый слот |
+| `test_same_user_cannot_book_occupied_slot` | повторная запись на тот же слот отклоняется |
+| `test_other_slot_on_same_day_stays_available` | занятый слот не блокирует другие слоты даты |
+| `test_user_can_cancel_own_booking` | свою запись отменить можно, запись удаляется |
+| `test_cannot_cancel_foreign_booking` | чужую запись отменить нельзя, она остаётся в базе |
+| `test_cancelling_unknown_booking` | отмена несуществующей записи ни к чему не приводит |
+| `test_slot_is_free_again_after_cancellation` | после отмены слот снова свободен |
+| `test_user_bookings_contain_only_own_records` | выборка записей возвращает только свои записи |
+
+---
+
 ## Ограничения учебной версии
 
 - **Услуги и цены зашиты в код** (`bot/catalog.py`) — изменить их без
@@ -280,7 +330,7 @@ python -c "import sqlite3; print(sqlite3.connect('data/bot.sqlite3').execute('se
 - **Нет уведомлений** (ни записи, ни отмены, ни напоминаний), нет журнала
   действий, кроме самой таблицы `bookings`.
 - **Нет админ-панели, оплаты, сбора имени и телефона.**
-- **Нет тестов** в репозитории и нет CI: проект проверялся вручную.
+- **Нет CI** — тесты запускаются вручную, автопроверки при коммите нет.
 - **Бот работает только пока запущен процесс** (long polling), вебхуков и
   работы на сервере здесь нет.
 - **SQLite — один файл на одной машине**: горизонтальное масштабирование и
