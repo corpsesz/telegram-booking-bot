@@ -1,3 +1,10 @@
+<img width="453" height="98" alt="Снимок экрана 2026-11-26 234009" src="https://github.com/user-attachments/assets/f6ea04f6-8274-4a9d-bd7c-6d3830a1452d" />
+<img width="416" height="298" alt="Снимок экрана 2026-11-26 234012" src="https://github.com/user-attachments/assets/4590b658-c2c2-449d-816b-ff848bf34c44" />
+<img width="346" height="219" alt="Снимок экрана 2026-11-26 234022" src="https://github.com/user-attachments/assets/683ee784-aff5-47cc-8407-c8d950269ec8" />
+<img width="357" height="229" alt="Снимок экрана 2026-11-26 234026" src="https://github.com/user-attachments/assets/c5000912-873a-48f1-a7b7-71551ac7de3b" />
+<img width="288" height="175" alt="Снимок экрана 2026-11-26 234031" src="https://github.com/user-attachments/assets/efb5a24b-d05d-4eb0-9bbb-5fe58e12f888" />
+<img width="263" height="196" alt="Снимок экрана 2026-11-26 234034" src="https://github.com/user-attachments/assets/7418607c-56b0-4dea-afd0-b9aa00c8d4fe" />
+<img width="504" height="130" alt="Снимок экрана 2026-11-26 234043" src="https://github.com/user-attachments/assets/064488e8-7fc7-4c66-a5f3-1aa613eaa593" />
 # Telegram Booking Bot — учебный проект
 
 Учебный Telegram-бот для записи на услуги. Пользователь выбирает услугу, дату и
